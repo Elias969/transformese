@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turma 136</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:url("images/fundo.png") center center/cover no-repeat;
+    overflow:hidden;
+}
+
+/* Tela inicial */
+.container{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.container h1{
+    color:white;
+    font-size:5rem;
+    text-shadow:0 0 20px rgba(0,0,0,.7);
+}
+
+.container p{
+    color:white;
+    margin-top:10px;
+    margin-bottom:20px;
+    font-size:1.2rem;
+}
+
+button{
+    padding:12px 35px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    color:white;
+    background:#ff4d6d;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff2f58;
+    transform:scale(1.05);
+}
+
+/* Fundo escurecido */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.5);
+}
+
+/* Caixa principal */
+.popup-content{
+    width:85%;
+    max-width:1000px;
+    max-height:80vh;
+
+    overflow-y:auto;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+
+    padding:30px;
+
+    color:white;
+}
+
+/* Botão fechar */
+.fechar{
+    float:right;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* Título */
+.popup-content h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* Grid */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* Cards */
+.card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;
+    padding:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.12);
+}
+
+.card h3{
+    color:#ff6b89;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#eee;
+    line-height:1.5;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Turma 136</h1>
+    <p>Conheça nossos projetos</p>
+
+    <button onclick="abrirPopup()">
+        Entrar
+    </button>
+</div>
+
+<div id="popup" class="popup">
+
+    <div class="popup-content">
+
+        <span class="fechar" onclick="fecharPopup()">
+            &times;
+        </span>
+
+        <h2>🎉 Bem-vindos à Turma 136</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📚 Conheça a Turma</h3>
+                <p>
+                    Somos a Turma 136, formada por alunos dedicados,
+                    criativos e apaixonados por tecnologia e inovação.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💄 Belezasegura</h3>
+                <p>
+                    Projeto focado em oferecer mais segurança e confiança
+                    para clientes e profissionais do setor de beleza.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💎 Safiron</h3>
+                <p>
+                    proteçao contrra
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🛡️ Zelo</h3>
+                <p>
+                    Funeraria kkk??
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>✅ Veriki</h3>
+                <p>
+                    verificador de link
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function abrirPopup(){
+    document.getElementById("popup").style.display = "flex";
+}
+
+function fecharPopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
