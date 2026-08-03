@@ -1,130 +1,193 @@
-
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+/* ==========================================================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-body{
-    height:100vh;
-    background:url("images/fundo.png") center center/cover no-repeat;
-    overflow:hidden;
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url("images/fundo.png") center center/cover no-repeat fixed #111;
+  color: white;
 }
 
-/* Tela inicial */
-.container{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
+/* ==========================================================================
+   CABEÇALHO E MENU
+   ========================================================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
 }
 
-.container h1{
-    color:white;
-    font-size:5rem;
-    text-shadow:0 0 20px rgba(0,0,0,.7);
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
 }
 
-.container p{
-    color:white;
-    margin-top:10px;
-    margin-bottom:20px;
-    font-size:1.2rem;
+.logo span {
+  color: #ff4d6d;
 }
 
-button{
-    padding:12px 35px;
-    border:none;
-    border-radius:30px;
-    cursor:pointer;
-    font-size:18px;
-    color:white;
-    background:#ff4d6d;
-    transition:0.3s;
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 1rem;
+  transition: color 0.3s;
 }
 
-button:hover{
-    background:#ff2f58;
-    transform:scale(1.05);
+/* Efeito Hover no Menu */
+.nav-menu a:hover {
+  color: #ff4d6d;
 }
 
-/* Fundo escurecido */
-.popup{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    justify-content:center;
-    align-items:center;
-    background:rgba(0,0,0,0.5);
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL (HERO)
+   ========================================================================== */
+.hero {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px 60px;
 }
 
-/* Caixa principal */
-.popup-content{
-    width:85%;
-    max-width:1000px;
-    max-height:80vh;
-
-    overflow-y:auto;
-
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(15px);
-
-    border:1px solid rgba(255,255,255,0.2);
-    border-radius:20px;
-
-    padding:30px;
-
-    color:white;
+.hero-content h1 {
+  font-size: 4.5rem;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
-/* Botão fechar */
-.fechar{
-    float:right;
-    font-size:35px;
-    cursor:pointer;
+.hero-content p {
+  margin-top: 10px;
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+  color: #ddd;
 }
 
-/* Título */
-.popup-content h2{
-    text-align:center;
-    margin-bottom:25px;
+/* BOTÕES E EFEITOS HOVER */
+.btn-primary {
+  padding: 14px 38px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: #ff4d6d;
+  transition: all 0.3s ease;
 }
 
-/* Grid */
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
+/* Efeito Hover no Botão */
+.btn-primary:hover {
+  background: #ff2f58;
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
 }
 
-/* Cards */
-.card{
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.1);
-    border-radius:15px;
-    padding:20px;
-    transition:0.3s;
+/* ==========================================================================
+   POPUP / MODAL
+   ========================================================================== */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 100;
 }
 
-.card:hover{
-    transform:translateY(-5px);
-    background:rgba(255,255,255,0.12);
+.popup-content {
+  width: 90%;
+  max-width: 950px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 30px;
+  color: white;
 }
 
-.card h3{
-    color:#ff6b89;
-    margin-bottom:10px;
+.fechar {
+  float: right;
+  font-size: 32px;
+  cursor: pointer;
+  transition: color 0.2s;
 }
 
-.card p{
-    color:#eee;
-    line-height:1.5;
+/* Efeito Hover no botão Fechar */
+.fechar:hover {
+  color: #ff4d6d;
 }
 
+.popup-content h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   GRID E CARDS
+   ========================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Efeito Hover nos Cards */
+.card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 77, 109, 0.5);
+}
+
+.card h3 {
+  color: #ff6b89;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #eee;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  font-size: 0.9rem;
+  color: #aaa;
+}

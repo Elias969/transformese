@@ -1,90 +1,90 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
- <link rel="stylesheet" href="style.css">
-<title>Turma 136</title>
-
-<
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turma 136 - Projetos</title>
+  <!-- Conexão com o CSS externo -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-    <h1>Turma 136</h1>
-    <p>Conheça nossos projetos</p>
+  <!-- CABEÇALHO E MENU DE NAVEGAÇÃO -->
+  <header class="header">
+    <div class="logo">Turma <span>136</span></div>
+    <nav class="nav-menu">
+      <a href="#inicio">Início</a>
+      <a href="#projetos" onclick="abrirPopup()">Projetos</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
 
-    <button onclick="abrirPopup()">
-        Entrar
-    </button>
-</div>
-
-<div id="popup" class="popup">
-
-    <div class="popup-content">
-
-        <span class="fechar" onclick="fecharPopup()">
-            &times;
-        </span>
-
-        <h2>🎉 Bem-vindos à Turma 136</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>📚 Conheça a Turma</h3>
-                <p>
-                    Somos a Turma 136, formada por alunos dedicados,
-                    criativos e apaixonados por tecnologia e inovação.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>💄 Belezasegura</h3>
-                <p>
-                    Projeto focado em oferecer mais segurança e confiança
-                    para clientes e profissionais do setor de beleza.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>💎 Safiron</h3>
-                <p>
-                    proteçao contrra
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>🛡️ Zelo</h3>
-                <p>
-                    Funeraria kkk??
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>✅ Veriki</h3>
-                <p>
-                    verificador de link
-                </p>
-            </div>
-
-        </div>
-
+  <!-- CONTEÚDO PRINCIPAL (HERO SECTION) -->
+  <main id="inicio" class="hero">
+    <div class="hero-content">
+      <h1>Turma 136</h1>
+      <p>Conheça nossos projetos e inovações</p>
+      <!-- BOTÃO PRINCIPAL -->
+      <button class="btn-primary" onclick="abrirPopup()">Ver Projetos</button>
     </div>
+  </main>
 
-</div>
+  <!-- SEÇÃO POPUP (MODAL DOS PROJETOS) -->
+  <div id="popup" class="popup" aria-hidden="true">
+    <div class="popup-content">
+      
+      <!-- BOTÃO FECHAR -->
+      <span class="fechar" onclick="fecharPopup()">&times;</span>
 
-<script>
+      <h2>🎉 Bem-vindos aos Projetos da Turma 136</h2>
 
-function abrirPopup(){
-    document.getElementById("popup").style.display = "flex";
-}
+      <!-- SEÇÃO EM GRID COM OS CARDS DOS PROJETOS -->
+      <section class="cards">
 
-function fecharPopup(){
-    document.getElementById("popup").style.display = "none";
-}
+        <article class="card">
+          <h3>📚 Conheça a Turma</h3>
+          <p>Somos a Turma 136, formada por alunos dedicados, criativos e apaixonados por tecnologia e inovação.</p>
+        </article>
 
-</script>
+        <article class="card">
+          <h3>💄 Belezasegura</h3>
+          <p>Projeto focado em oferecer mais segurança e confiança para clientes e profissionais do setor de beleza.</p>
+        </article>
+
+        <article class="card">
+          <h3>💎 Safiron</h3>
+          <p>Solução inteligente para proteção, segurança e monitoramento de ativos.</p>
+        </article>
+
+        <article class="card">
+          <h3>🛡️ Zelo</h3>
+          <p>Plataforma para gestão, suporte e cuidado especializado aos usuários.</p>
+        </article>
+
+        <article class="card">
+          <h3>✅ Veriki</h3>
+          <p>Verificador inteligente de links e segurança para navegação na web.</p>
+        </article>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- RODAPÉ DA PÁGINA -->
+  <footer id="sobre" class="footer">
+    <p>&copy; 2026 Turma 136. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- SCRIPT PARA ABRIR E FECHAR O MODAL -->
+  <script>
+    function abrirPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function fecharPopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
 
 </body>
 </html>
