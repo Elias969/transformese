@@ -8,12 +8,17 @@
   font-family: Arial, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: url("images/fundo.png") center center/cover no-repeat fixed #111;
   color: white;
+  overflow-x: hidden; /* Permite rolagem vertical, mas esconde estouro horizontal */
 }
 
 /* ==========================================================================
@@ -24,12 +29,12 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 40px;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(10px);
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: 10;
+  z-index: 100;
 }
 
 .logo {
@@ -50,25 +55,24 @@ body {
   transition: color 0.3s;
 }
 
-/* Efeito Hover no Menu */
 .nav-menu a:hover {
   color: #ff4d6d;
 }
 
 /* ==========================================================================
-   CONTEÚDO PRINCIPAL (HERO)
+   CONTEÚDO PRINCIPAL (HERO - TELA INICIAL CHEIA)
    ========================================================================== */
 .hero {
-  flex: 1;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 100px 20px 60px;
+  padding: 20px;
 }
 
 .hero-content h1 {
-  font-size: 4.5rem;
+  font-size: 5rem;
   text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
@@ -79,7 +83,6 @@ body {
   color: #ddd;
 }
 
-/* BOTÕES E EFEITOS HOVER */
 .btn-primary {
   padding: 14px 38px;
   border: none;
@@ -92,7 +95,6 @@ body {
   transition: all 0.3s ease;
 }
 
-/* Efeito Hover no Botão */
 .btn-primary:hover {
   background: #ff2f58;
   transform: scale(1.05);
@@ -100,7 +102,88 @@ body {
 }
 
 /* ==========================================================================
-   POPUP / MODAL
+   SEÇÃO GALERIA DE FOTOS (JORNADA NA PÁGINA)
+   ========================================================================== */
+.jornada-section {
+  padding: 100px 20px 80px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.jornada-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.jornada-section .subtitle {
+  color: #ccc;
+  margin-bottom: 60px;
+  font-size: 1.1rem;
+}
+
+/* MURAL COM OS 14 SLOTS POLAROID */
+.mural-polaroid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: 12px 12px 18px 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  width: 230px;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid .caption {
+  color: #222;
+  font-size: 0.88rem;
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Rotações alternadas estilo colagem colada */
+.foto-1  { transform: rotate(-5deg) translateY(2px); }
+.foto-2  { transform: rotate(4deg) translateY(-6px); }
+.foto-3  { transform: rotate(-3deg) translateY(8px); }
+.foto-4  { transform: rotate(6deg) translateY(-4px); }
+.foto-5  { transform: rotate(-4deg) translateY(5px); }
+.foto-6  { transform: rotate(5deg) translateY(-3px); }
+.foto-7  { transform: rotate(-6deg) translateY(7px); }
+.foto-8  { transform: rotate(3deg) translateY(-5px); }
+.foto-9  { transform: rotate(-4deg) translateY(4px); }
+.foto-10 { transform: rotate(6deg) translateY(-8px); }
+.foto-11 { transform: rotate(-5deg) translateY(3px); }
+.foto-12 { transform: rotate(4deg) translateY(-2px); }
+.foto-13 { transform: rotate(-3deg) translateY(6px); }
+.foto-14 { transform: rotate(5deg) translateY(-4px); }
+
+/* Hover: Traz a foto para o topo e desentorta */
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.15);
+  z-index: 20;
+  box-shadow: 0 20px 40px rgba(255, 77, 109, 0.5);
+}
+
+/* ==========================================================================
+   POPUP / MODAL (PROJETOS)
    ========================================================================== */
 .popup {
   display: none;
@@ -111,17 +194,17 @@ body {
   height: 100%;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(5px);
-  z-index: 100;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 200;
 }
 
 .popup-content {
   width: 90%;
-  max-width: 950px;
+  max-width: 1000px;
   max-height: 85vh;
   overflow-y: auto;
-  background: rgba(20, 20, 20, 0.85);
+  background: rgba(20, 20, 20, 0.92);
   backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
@@ -136,7 +219,6 @@ body {
   transition: color 0.2s;
 }
 
-/* Efeito Hover no botão Fechar */
 .fechar:hover {
   color: #ff4d6d;
 }
@@ -147,7 +229,7 @@ body {
 }
 
 /* ==========================================================================
-   GRID E CARDS
+   CARDS DE PROJETOS
    ========================================================================== */
 .cards {
   display: grid;
@@ -163,7 +245,6 @@ body {
   transition: all 0.3s ease;
 }
 
-/* Efeito Hover nos Cards */
 .card:hover {
   transform: translateY(-6px);
   background: rgba(255, 255, 255, 0.15);
@@ -186,8 +267,8 @@ body {
    ========================================================================== */
 .footer {
   text-align: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.8);
-  font-size: 0.9rem;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.9);
+  font-size: 0.85rem;
   color: #aaa;
 }

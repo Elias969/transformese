@@ -3,44 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turma 136 - Projetos</title>
+  <title>Turma 136 - Portfólio & Projetos</title>
   <!-- Conexão com o CSS externo -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- CABEÇALHO E MENU DE NAVEGAÇÃO -->
+  <!-- ========================================== -->
+  <!-- CABEÇALHO E MENU DE NAVEGAÇÃO              -->
+  <!-- ========================================== -->
   <header class="header">
     <div class="logo">Turma <span>136</span></div>
     <nav class="nav-menu">
       <a href="#inicio">Início</a>
-      <a href="#projetos" onclick="abrirPopup()">Projetos</a>
+      <a href="#" onclick="abrirProjetos()">Projetos</a>
+      <a href="#jornada">Jornada</a>
       <a href="#sobre">Sobre</a>
     </nav>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL (HERO SECTION) -->
+  <!-- ========================================== -->
+  <!-- CONTEÚDO PRINCIPAL (HERO SECTION)          -->
+  <!-- ========================================== -->
   <main id="inicio" class="hero">
     <div class="hero-content">
       <h1>Turma 136</h1>
-      <p>Conheça nossos projetos e inovações</p>
+      <p>Conheça nossos projetos, trajetória e inovações</p>
       <!-- BOTÃO PRINCIPAL -->
-      <button class="btn-primary" onclick="abrirPopup()">Ver Projetos</button>
+      <button class="btn-primary" onclick="abrirProjetos()">Ver Projetos</button>
     </div>
   </main>
 
-  <!-- SEÇÃO POPUP (MODAL DOS PROJETOS) -->
-  <div id="popup" class="popup" aria-hidden="true">
+  <!-- MURAL DE FOTOS POLAROID (ATUALIZADO COM SUAS IMAGENS) -->
+      <div class="mural-polaroid">
+
+        <!-- Foto 1: Tabela de Aulas / Cronograma -->
+        <div class="polaroid foto-1">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (11).jpeg" alt="Cronograma de Aulas">
+          <div class="caption">Planejamento & Aulas 📅</div>
+        </div>
+
+        <!-- Foto 2: Aluna descontraída na sala -->
+        <div class="polaroid foto-2">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (10).jpeg" alt="Momento Descontraído">
+          <div class="caption">Bastidores da turma 🤪</div>
+        </div>
+
+        <!-- Foto 3: Projeto CliqueSeguro -->
+        <div class="polaroid foto-3">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (8).jpeg" alt="Apresentação CliqueSeguro">
+          <div class="caption">Projeto CliqueSeguro 🔒</div>
+        </div>
+
+        <!-- Foto 4: Projeto Beleza Segura -->
+        <div class="polaroid foto-4">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (9).jpeg" alt="Apresentação Beleza Segura">
+          <div class="caption">Beleza Segura 💄</div>
+        </div>
+
+        <!-- Foto 5: Projeto Safiron -->
+        <div class="polaroid foto-5">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (7).jpeg" alt="Apresentação Safiron">
+          <div class="caption">Equipe Safiron 💎</div>
+        </div>
+
+        <!-- Foto 6: Projeto Scan Block -->
+        <div class="polaroid foto-6">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (6).jpeg" alt="Apresentação Scan Block">
+          <div class="caption">Scan Block 🛡️</div>
+        </div>
+
+        <!-- Foto 7: Laboratório de Informática / Computadores -->
+        <div class="polaroid foto-7">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (4).jpeg" alt="Laboratório de Computadores">
+          <div class="caption">Nosso Laboratório 💻</div>
+        </div>
+
+        <!-- Foto 8: Apresentadoras no Palco -->
+        <div class="polaroid foto-8">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (5).jpeg" alt="Apresentação no Palco">
+          <div class="caption">Apresentação Oficial 🎤</div>
+        </div>
+
+        <!-- Foto 9: Projeto Zelo -->
+        <div class="polaroid foto-9">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (3).jpeg" alt="Apresentação Projeto Zelo">
+          <div class="caption">Projeto Zelo 🛡️</div>
+        </div>
+
+        <!-- Foto 10: Confraternização com Comida -->
+        <div class="polaroid foto-10">
+          <img src="images/WhatsApp Image 2026-08-03 at 19.40.52 (2).jpeg" alt="Confraternização da Turma">
+          <div class="caption">Hora do Lanche! 🍕🎂</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- POPUP / MODAL: PROJETOS                    -->
+  <!-- ========================================== -->
+  <div id="popup-projetos" class="popup">
     <div class="popup-content">
       
       <!-- BOTÃO FECHAR -->
-      <span class="fechar" onclick="fecharPopup()">&times;</span>
+      <span class="fechar" onclick="fecharProjetos()">&times;</span>
 
       <h2>🎉 Bem-vindos aos Projetos da Turma 136</h2>
 
-      <!-- SEÇÃO EM GRID COM OS CARDS DOS PROJETOS -->
       <section class="cards">
-
         <article class="card">
           <h3>📚 Conheça a Turma</h3>
           <p>Somos a Turma 136, formada por alunos dedicados, criativos e apaixonados por tecnologia e inovação.</p>
@@ -65,24 +137,25 @@
           <h3>✅ Veriki</h3>
           <p>Verificador inteligente de links e segurança para navegação na web.</p>
         </article>
-
       </section>
+
     </div>
   </div>
 
-  <!-- RODAPÉ DA PÁGINA -->
+  <!-- ========================================== -->
+  <!-- RODAPÉ DA PÁGINA                           -->
+  <!-- ========================================== -->
   <footer id="sobre" class="footer">
     <p>&copy; 2026 Turma 136. Todos os direitos reservados.</p>
   </footer>
 
-  <!-- SCRIPT PARA ABRIR E FECHAR O MODAL -->
+  <!-- SCRIPT JS PARA CONTROLAR OS MODAIS -->
   <script>
-    function abrirPopup() {
-      document.getElementById("popup").style.display = "flex";
+    function abrirProjetos() {
+      document.getElementById("popup-projetos").style.display = "flex";
     }
-
-    function fecharPopup() {
-      document.getElementById("popup").style.display = "none";
+    function fecharProjetos() {
+      document.getElementById("popup-projetos").style.display = "none";
     }
   </script>
 
